@@ -1,19 +1,28 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
-
 version: 2
 updates:
-  - package-ecosystem: npm
+  - package-ecosystem: "npm"
+    directories:
+      - "/api"
+      - "/ui"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    # Una versión nueva espera unos días antes de proponerse: la mayoría de los
+    # paquetes secuestrados se retiran en horas. No retrasa las de seguridad.
+    cooldown:
+      default-days: 5
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-  - package-ecosystem: npm
-    directory: "/ui"
-    schedule:
-      interval: "weekly"
-  - package-ecosystem: npm
-    directory: "/api"
-    schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]
